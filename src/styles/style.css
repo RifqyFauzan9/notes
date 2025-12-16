@@ -1,0 +1,275 @@
+/* 1. Use a more-intuitive box-sizing model */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* 2. Remove default margin */
+* {
+    margin: 0;
+    font-family: "Open Sans", sans-serif;
+    color: white
+}
+
+/* 3. Enable keyword animations */
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        interpolate-size: allow-keywords;
+    }
+}
+
+body {
+    /* 4. Add accessible line-height */
+    line-height: 1.5;
+    /* 5. Improve text rendering */
+    -webkit-font-smoothing: antialiased;
+    background-color: #202124;
+}
+
+/* 6. Improve media defaults */
+img,
+picture,
+video,
+canvas,
+svg {
+    display: block;
+    max-width: 100%;
+}
+
+/* 7. Inherit fonts for form controls */
+input,
+button,
+textarea,
+select {
+    font: inherit;
+}
+
+/* 8. Avoid text overflows */
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    overflow-wrap: break-word;
+}
+
+/* 9. Improve line wrapping */
+p {
+    text-wrap: pretty;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    text-wrap: balance;
+}
+
+/*
+  10. Create a root stacking context
+*/
+#root,
+#__next {
+    isolation: isolate;
+}
+
+header h1 {
+    font-size: 1.5rem;
+}
+
+h2 {
+    font-size: 1.2rem;
+}
+
+h3 {
+    font-size: 1.1rem;
+}
+
+header {
+    padding-inline: 24px;
+    padding-block: 12px;
+    border-bottom: 1px solid white;
+}
+
+.note-input__header p {
+    font-size: .8rem;
+}
+
+.note-input__container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-inline: 16px;
+    padding-block: 24px;
+}
+
+.note-input__container h2 {
+    font-weight: 600;
+}
+
+.note-input__container p,
+.note-input__container span {
+    text-align: end;
+    color: #a7a7a7
+}
+
+input,
+textarea {
+    width: 100%;
+    padding-inline: 14px;
+    padding-block: 10px;
+    background-color: transparent;
+    border: 1px solid white;
+    border-radius: 6px;
+    font-size: .9rem;
+}
+
+button {
+    width: 100%;
+    padding-block: 10px;
+    font-size: .9rem;
+    font-weight: 600;
+    background-color: transparent;
+    border: 1px solid white;
+    border-radius: 6px;
+    cursor: pointer
+}
+
+.note-input__form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px
+}
+
+h2 {
+    margin-top: 24px;
+    margin-inline: 16px
+}
+
+.section-title__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 24px;
+    margin-inline: 16px;
+}
+
+.section-title__row>h2 {
+    margin: 0;
+}
+
+.archived-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: .9rem;
+    color: #a7a7a7;
+}
+
+.archived-toggle input {
+    width: 16px;
+    height: 16px;
+}
+
+.active-note__container,
+.archived-note__container {
+    padding-inline: 16px;
+    padding-block: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.note-item__container {
+    padding-inline: 12px;
+    padding-block: 16px;
+    border: 1px solid white;
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%
+}
+
+.note-item__header p {
+    font-size: .9rem;
+    color: #a7a7a7;
+}
+
+.note-item__body p {
+    font-size: .9rem;
+}
+
+.fa-circle-check {
+    font-size: 1rem;
+}
+
+.fa-trash-can {
+    font-size: .8rem;
+}
+
+.note-item__footer {
+    margin-top: auto;
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+}
+
+.note-item__footer button {
+    width: auto;
+    padding-inline: 8px;
+    padding-block: 4px;
+}
+
+.note-item__footer button:first-child {
+    background-color: #1769ff;
+}
+
+.note-item__footer button:last-child {
+    background-color: #e7000b;
+}
+
+.notes-empty {
+    margin-inline: auto;
+    color: #a7a7a7
+}
+
+/* tablet */
+@media (min-width: 768px) {
+    .note-input__container {
+        width: 80%;
+        margin-inline: auto;
+    }
+
+    .note-input__form {
+        gap: 16px
+    }
+
+    .note-item__container {
+        width: 48.9%
+    }
+}
+
+/* laptop */
+@media (min-width: 1024px) {
+    .note-input__container {
+        width: 60%;
+    }
+
+    .note-item__container {
+        width: 32.2%
+    }
+}
+
+/* desktop */
+@media (min-width: 1200px) {
+    .note-item__container {
+        width: 32.5%
+    }
+}
